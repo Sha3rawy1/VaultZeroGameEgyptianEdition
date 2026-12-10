@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #0B1020;
+  --color-panel: #131B2E;
+  --color-hacker: #22D3EE;
+  --color-infiltrator: #F59E0B;
+  --color-solved: #10B981;
+  --color-alarm: #EF4444;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0B1020;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.terminal-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes strikeFlash {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-strike-flash {
+  animation: strikeFlash 520ms ease-out forwards;
+}
+
+/* Mobile-friendly range slider with 48px touch hit area */
+input[type="range"].vault-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+input[type="range"].vault-slider:focus {
+  outline: none;
+}
+
+input[type="range"].vault-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #1e293b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+input[type="range"].vault-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #F59E0B;
+  border: 3px solid #0B1020;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+  margin-top: -11px;
+}
+
+input[type="range"].vault-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #1e293b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+input[type="range"].vault-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #F59E0B;
+  border: 3px solid #0B1020;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+}
